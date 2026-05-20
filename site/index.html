@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalana de Graduables - Expertos en persianas orientables y automatismos. Más de 30 años de experiencia en control solar en Cataluña.">
+  <title>Catalana de Graduables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="logo-blanc.png" alt="Catalana de Graduables">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#empresa" data-es="Empresa" data-ca="Empresa" class="nav-link">Empresa</a>
+        <a href="#productos" data-es="Productos" data-ca="Productes" class="nav-link">Productos</a>
+        <a href="#proyectos" data-es="Proyectos" data-ca="Projectes" class="nav-link">Proyectos</a>
+        <a href="#contacto" data-es="Contacto" data-ca="Contacte" class="nav-link">Contacto</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <span class="lang-sep">|</span>
+          <button class="lang-btn" data-lang="ca">CA</button>
+        </div>
+        <a href="#contacto" class="btn-nav" data-es="Presupuesto" data-ca="Pressupost">Presupuesto</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#empresa" data-es="Empresa" data-ca="Empresa" class="nav-link">Empresa</a>
+      <a href="#productos" data-es="Productos" data-ca="Productes" class="nav-link">Productos</a>
+      <a href="#proyectos" data-es="Proyectos" data-ca="Projectes" class="nav-link">Proyectos</a>
+      <a href="#contacto" data-es="Contacto" data-ca="Contacte" class="nav-link">Contacto</a>
+      <a href="#contacto" class="btn-primary" data-es="Solicitar Presupuesto" data-ca="Sol·licitar Pressupost">Solicitar Presupuesto</a>
+    </div>
+  </nav>
+
+
+
+  <!-- JOURNEY: scroll-driven persiana transition (350vh) -->
+  <div id="journey">
+    <div id="jframe">
+      <!-- Layer 1: Exterior persiana photo (zooms in) -->
+      <div id="jext-layer">
+        <div id="jext-bg"></div>
+        <div id="jext-vignette"></div>
+      </div>
+      <!-- Layer 2: Warm amber light (filters through slats) -->
+      <div id="jwarm-layer"></div>
+      <!-- Layer 3: Interior photo (reveals through slat mask) -->
+      <div id="jint-layer">
+        <div id="jint-bg"></div>
+        <div id="jint-warm-overlay"></div>
+      </div>
+      <!-- Layer 4: White flash at transition peak -->
+      <div id="jflash"></div>
+      <!-- Text A: Exterior hero -->
+      <div id="jtext-ext">
+        <div class="hero-eyebrow" id="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-es="Más de 30 años de experiencia en Cataluña" data-ca="Més de 30 anys d'experiència a Catalunya">Más de 30 años de experiencia en Cataluña</span>
+        </div>
+        <h1>
+          <span data-es="Control Solar" data-ca="Control Solar">Control Solar</span><br>
+          <span class="accent" data-es="de Alto Rendimiento" data-ca="d'Alt Rendiment">de Alto Rendimiento</span>
+        </h1>
+        <p data-es="Persianas orientables, automatismos y soluciones de eficiencia energética para proyectos residenciales y comerciales." data-ca="Persianes orientables, automatismes i solucions d'eficiència energètica per a projectes residencials i comercials.">Persianas orientables, automatismos y soluciones de eficiencia energética para proyectos residenciales y comerciales.</p>
+        <div class="j-scroll-cue">
+          <div class="scroll-line"></div>
+          <span data-es="Scroll para entrar" data-ca="Scroll per entrar">Scroll para entrar</span>
+        </div>
+      </div>
+      <!-- Text B: Interior welcome -->
+      <div id="jtext-int">
+        <div class="section-tag" data-es="Bienvenido al interior" data-ca="Benvingut a l'interior">Bienvenido al interior</div>
+        <h2 data-es="Confort en cada espacio" data-ca="Confort en cada espai">Confort en cada espacio</h2>
+        <p data-es="Descubre cómo nuestros sistemas transforman la luz y el clima de tus espacios." data-ca="Descobreix com els nostres sistemes transformen la llum i el clima dels teus espais.">Descubre cómo nuestros sistemas transforman la luz y el clima de tus espacios.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="interior-content">
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="30">0</span><span>+</span></div>
+        <span class="stat-label" data-es="Años de experiencia" data-ca="Anys d'experiència">Años de experiencia</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="1200">0</span><span>+</span></div>
+        <span class="stat-label" data-es="Proyectos realizados" data-ca="Projectes realitzats">Proyectos realizados</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="50">0</span><span>+</span></div>
+        <span class="stat-label" data-es="Marcas distribuidas" data-ca="Marques distribuïdes">Marcas distribuidas</span>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="100">0</span><span>%</span></div>
+        <span class="stat-label" data-es="Satisfacción garantizada" data-ca="Satisfacció garantida">Satisfacción garantizada</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPRESA -->
+  <section id="empresa" class="section">
+    <div class="container">
+      <div class="empresa-grid">
+        <div class="empresa-text reveal">
+          <div class="section-tag" data-es="Sobre nosotros" data-ca="Sobre nosaltres">Sobre nosotros</div>
+          <h2 data-es="Líderes en persianas y control solar desde 1990" data-ca="Líders en persianes i control solar des de 1990">Líderes en persianas y control solar desde 1990</h2>
+          <p class="lead" data-es="Con sede en Òdena (Barcelona), somos especialistas en persianas orientables, automatismos y soluciones de control solar para todo tipo de proyectos en Cataluña." data-ca="Amb seu a Òdena (Barcelona), som especialistes en persianes orientables, automatismes i solucions de control solar per a tot tipus de projectes a Catalunya.">Con sede en Òdena (Barcelona), somos especialistas en persianas orientables, automatismos y soluciones de control solar para todo tipo de proyectos en Cataluña.</p>
+          <p data-es="Somos servicio técnico de confianza para las principales marcas del sector, ofreciendo asesoramiento personalizado en eficiencia energética y domótica avanzada." data-ca="Som servei tècnic de confiança per a les principals marques del sector, oferint assessorament personalitzat en eficiència energètica i domòtica avançada.">Somos servicio técnico de confianza para las principales marcas del sector, ofreciendo asesoramiento personalizado en eficiencia energética y domótica avanzada.</p>
+          <div class="values">
+            <div class="value-row">
+              <div class="value-dot"></div>
+              <div>
+                <strong data-es="Innovación tecnológica" data-ca="Innovació tecnològica">Innovación tecnológica</strong>
+                <span data-es="Siempre a la vanguardia del sector" data-ca="Sempre a l'avantguarda del sector">Siempre a la vanguardia del sector</span>
+              </div>
+            </div>
+            <div class="value-row">
+              <div class="value-dot"></div>
+              <div>
+                <strong data-es="Servicio técnico oficial" data-ca="Servei tècnic oficial">Servicio técnico oficial</strong>
+                <span data-es="Homologados por las principales marcas" data-ca="Homologats per les principals marques">Homologados por las principales marcas</span>
+              </div>
+            </div>
+            <div class="value-row">
+              <div class="value-dot"></div>
+              <div>
+                <strong data-es="Eficiencia energética" data-ca="Eficiència energètica">Eficiencia energética</strong>
+                <span data-es="Soluciones sostenibles para cada proyecto" data-ca="Solucions sostenibles per a cada projecte">Soluciones sostenibles para cada proyecto</span>
+              </div>
+            </div>
+          <div class="empresa-mini-gallery">
+            <div class="mini-thumb wide" style="background-image:url('img/catalana-de-graduables-persianas-scaled.jpg')"></div>
+            <div class="mini-thumb" style="background-image:url('img/persiana-catalana.jpg')"></div>
+            <div class="mini-thumb" style="background-image:url('img/persianas-exteriores.jpg')"></div>
+          </div>
+        </div>
+        <div class="empresa-visuals reveal reveal-right">
+          <div class="empresa-img-main" style="background-image:url('img/catalana-persianas.jpg')"></div>
+          <div class="empresa-img-small" style="background-image:url('img/catalana-de-graduables-casa.jpg')"></div>
+          <div class="empresa-badge-card">
+            <div class="badge-num">30+</div>
+            <div class="badge-txt" data-es="Años liderando el sector" data-ca="Anys liderant el sector">Años liderando el sector</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO BANNER -->
+  <div class="photo-banner">
+    <div class="photo-banner-bg"></div>
+    <div class="photo-banner-content">
+      <div class="section-tag reveal" data-es="Servicio técnico oficial" data-ca="Servei tècnic oficial">Servicio técnico oficial</div>
+      <h2 class="reveal" data-es="Instalamos calidad en cada proyecto" data-ca="Instal·lem qualitat en cada projecte">Instalamos calidad en cada proyecto</h2>
+      <p class="reveal" data-es="Más de 30 años siendo el servicio técnico de confianza para las principales marcas del sector en toda Cataluña." data-ca="Més de 30 anys sent el servei tècnic de confiança per a les principals marques del sector a tot Catalunya.">Más de 30 años siendo el servicio técnico de confianza para las principales marcas del sector en toda Cataluña.</p>
+      <a href="#contacto" class="btn-primary reveal" data-es="Solicitar presupuesto" data-ca="Sol·licitar pressupost">Solicitar presupuesto</a>
+    </div>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Catálogo" data-ca="Catàleg">Catálogo</div>
+        <h2 data-es="Nuestros Productos" data-ca="Els Nostres Productes">Nuestros Productos</h2>
+        <p data-es="Soluciones completas de control solar para cada tipo de proyecto." data-ca="Solucions completes de control solar per a cada tipus de projecte.">Soluciones completas de control solar para cada tipo de proyecto.</p>
+      </div>
+      <div class="tabs-nav">
+        <button class="tab-btn active" data-tab="graduables" data-es="Graduables" data-ca="Graduables">Graduables</button>
+        <button class="tab-btn" data-tab="seguridad" data-es="Seguridad" data-ca="Seguretat">Seguridad</button>
+        <button class="tab-btn" data-tab="ventilacion" data-es="Ventilación" data-ca="Ventilació">Ventilación</button>
+        <button class="tab-btn" data-tab="otros" data-es="Otros" data-ca="Altres">Otros</button>
+      </div>
+
+      <div id="tab-graduables" class="tab-content active">
+        <div class="products-grid">
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/segurlux-proyecto.jpg')"><div class="product-stripe-bar s1"></div></div><div class="product-body"><h3>Segurlux</h3><p data-es="Persiana graduable de aluminio de alta seguridad y durabilidad excepcional." data-ca="Persiana graduable d'alumini d'alta seguretat i durabilitat excepcional.">Persiana graduable de aluminio de alta seguridad y durabilidad excepcional.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persiana-estandard-catalana.jpg')"><div class="product-stripe-bar s2"></div></div><div class="product-body"><h3>Orientlux</h3><p data-es="Control preciso de la orientación de las lamas para máxima eficiencia lumínica." data-ca="Control precís de l'orientació de les làmines per a màxima eficiència lumínica.">Control preciso de la orientación de las lamas para máxima eficiencia lumínica.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persianas-catalana-de-graduables.jpg')"><div class="product-stripe-bar s3"></div></div><div class="product-body"><h3>MetalGM</h3><p data-es="Persiana metálica de gran robustez para instalaciones industriales y comerciales." data-ca="Persiana metàl·lica de gran robustesa per a instal·lacions industrials i comercials.">Persiana metálica de gran robustez para instalaciones industriales y comerciales.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/premium-store.jpg')"><div class="product-stripe-bar s1"></div></div><div class="product-body"><h3>Premium Store 90</h3><p data-es="La referencia premium en persianas de lama orientable de 90mm." data-ca="La referència premium en persianes de làmina orientable de 90mm.">La referencia premium en persianas de lama orientable de 90mm.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persianas-doble-piso-catalana.jpg')"><div class="product-stripe-bar s2"></div></div><div class="product-body"><h3>Supergradhermetic</h3><p data-es="Máximo aislamiento térmico y acústico con cierre hermético patentado." data-ca="Màxim aïllament tèrmic i acústic amb tancament hermètic patentat.">Máximo aislamiento térmico y acústico con cierre hermético patentado.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal product-card-featured"><div class="product-stripe" style="background-image:url('img/proyecto-premium.jpg')"><div class="product-stripe-bar s4"></div></div><div class="product-new" data-es="Nuevo" data-ca="Nou">Nuevo</div><div class="product-body"><h3>Solargaps</h3><p data-es="Persianas con células fotovoltaicas integradas. Genera energía mientras controla el sol." data-ca="Persianes amb cèl·lules fotovoltaiques integrades. Genera energia mentre controla el sol.">Persianas con células fotovoltaicas integradas. Genera energía mientras controla el sol.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+        </div>
+      </div>
+
+      <div id="tab-seguridad" class="tab-content">
+        <div class="products-grid">
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persianas-exteriores.jpg')"><div class="product-stripe-bar sr1"></div></div><div class="product-body"><h3 data-es="Autoblocante" data-ca="Autoblocant">Autoblocante</h3><p data-es="Sistema de cierre automático de alta seguridad para protección perimetral." data-ca="Sistema de tancament automàtic d'alta seguretat per a protecció perimetral.">Sistema de cierre automático de alta seguridad para protección perimetral.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/catalana-graduables-persianas-exteriores.jpg')"><div class="product-stripe-bar sr2"></div></div><div class="product-body"><h3 data-es="Microperforado" data-ca="Microperforat">Microperforado</h3><p data-es="Combina seguridad con visibilidad exterior y ventilación natural continua." data-ca="Combina seguretat amb visibilitat exterior i ventilació natural contínua.">Combina seguridad con visibilidad exterior y ventilación natural continua.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persiana-catalana.jpg')"><div class="product-stripe-bar sr3"></div></div><div class="product-body"><h3>New Solar Estàndard</h3><p data-es="Persiana de seguridad con control solar optimizado para fachadas modernas." data-ca="Persiana de seguretat amb control solar optimitzat per a façanes modernes.">Persiana de seguridad con control solar optimizado para fachadas modernas.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+        </div>
+      </div>
+
+      <div id="tab-ventilacion" class="tab-content">
+        <div class="products-grid">
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/obras-de-catalana-de-graduables.jpg')"><div class="product-stripe-bar sv1"></div></div><div class="product-body"><h3>Visiolux</h3><p data-es="Persiana de ventilación con visión panorámica y alta luminosidad natural." data-ca="Persiana de ventilació amb visió panoràmica i alta lluminositat natural.">Persiana de ventilación con visión panorámica y alta luminosidad natural.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/catalana-graduables-obres.jpg')"><div class="product-stripe-bar sv2"></div></div><div class="product-body"><h3>AirLlum</h3><p data-es="Innovadora solución que combina ventilación natural con control de la luz solar." data-ca="Innovadora solució que combina ventilació natural amb control de la llum solar.">Innovadora solución que combina ventilación natural con control de la luz solar.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/casa-catalana-graduables.jpg')"><div class="product-stripe-bar sv3"></div></div><div class="product-body"><h3>Ventosol</h3><p data-es="Máxima ventilación con protección solar, ideal para climas mediterráneos." data-ca="Màxima ventilació amb protecció solar, ideal per a climes mediterranis.">Máxima ventilación con protección solar, ideal para climas mediterráneos.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+        </div>
+      </div>
+
+      <div id="tab-otros" class="tab-content">
+        <div class="products-grid">
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/shadelab-KLIP-setting.jpg')"><div class="product-stripe-bar so1"></div></div><div class="product-body"><h3>Tendals SHADELAB</h3><p data-es="Toldos de diseño premium para terrazas, restaurantes y espacios exteriores." data-ca="Tendals de disseny premium per a terrasses, restaurants i espais exteriors.">Toldos de diseño premium para terrazas, restaurantes y espacios exteriores.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/obras-catalana-graduables-imagen.jpg')"><div class="product-stripe-bar so2"></div></div><div class="product-body"><h3 data-es="Automatismos" data-ca="Automatismes">Automatismos</h3><p data-es="Control inteligente desde app móvil. Compatible con domótica y asistentes de voz." data-ca="Control intel·ligent des d'app mòbil. Compatible amb domòtica i assistents de veu.">Control inteligente desde app móvil. Compatible con domótica y asistentes de voz.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/catalana-de-graduables-persianas-scaled.jpg')"><div class="product-stripe-bar so3"></div></div><div class="product-body"><h3 data-es="Pérgola Bioclimática" data-ca="Pèrgola Bioclimàtica">Pérgola Bioclimática</h3><p data-es="Espacios exteriores con confort todo el año gracias a lamas motorizadas." data-ca="Espais exteriors amb confort tot l'any gràcies a làmines motoritzades.">Espacios exteriores con confort todo el año gracias a lamas motorizadas.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+          <div class="product-card reveal"><div class="product-stripe" style="background-image:url('img/persianas-catalana-graduables.jpg')"><div class="product-stripe-bar so1"></div></div><div class="product-body"><h3 data-es="Mosquiteras" data-ca="Mosquiteres">Mosquiteras</h3><p data-es="Protección discreta contra insectos. Disponible en sistemas fijos, enrollables y plisados." data-ca="Protecció discreta contra insectes. Disponible en sistemes fixos, enrotllables i plissats.">Protección discreta contra insectos. Disponible en sistemas fijos, enrollables y plisados.</p><a href="#contacto" class="product-link" data-es="Más información" data-ca="Més informació">Más información →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Galería" data-ca="Galeria">Galería</div>
+        <h2 data-es="Proyectos Destacados" data-ca="Projectes Destacats">Proyectos Destacados</h2>
+        <p data-es="Una selección de nuestras instalaciones más representativas en toda Cataluña." data-ca="Una selecció de les nostres instal·lacions més representatives a tot Catalunya.">Una selección de nuestras instalaciones más representativas en toda Cataluña.</p>
+      </div>
+    </div>
+    <!-- 3-row infinite marquee -->
+    <div class="mq-wrap">
+      <!-- Row 1: left → -->
+      <div class="mq-row" data-dir="1">
+        <div class="mq-track">
+          <div class="mq-item"><img src="img/segurlux-proyecto.jpg" alt="Proyecto Segurlux" draggable="false"></div>
+          <div class="mq-item"><img src="img/verges-premium.jpg" alt="Verges Premium" draggable="false"></div>
+          <div class="mq-item"><img src="img/tossa-de-mar-obra.jpg" alt="Tossa de Mar" draggable="false"></div>
+          <div class="mq-item"><img src="img/catalana-graduables-obres.jpg" alt="Obres" draggable="false"></div>
+          <div class="mq-item"><img src="img/persianes-de-seguretat.jpg" alt="Persianes de seguretat" draggable="false"></div>
+          <div class="mq-item"><img src="img/home_holding_slider.jpg" alt="Instalación" draggable="false"></div>
+          <div class="mq-item"><img src="img/catalana-graduables-fachada.jpg" alt="Fachada" draggable="false"></div>
+        </div>
+      </div>
+      <!-- Row 2: ← right (opposite) -->
+      <div class="mq-row" data-dir="-1">
+        <div class="mq-track">
+          <div class="mq-item"><img src="img/IMG-20220916-WA00421.jpg" alt="Interior" draggable="false"></div>
+          <div class="mq-item"><img src="img/IMG-20230505-WA00651-1.jpg" alt="Instalación" draggable="false"></div>
+          <div class="mq-item"><img src="img/obras-catalana-graduables-imagen.jpg" alt="Obras" draggable="false"></div>
+          <div class="mq-item"><img src="img/obras-de-catalana-de-graduables.jpg" alt="Obras destacadas" draggable="false"></div>
+          <div class="mq-item"><img src="img/catalana-de-graduables-casa.jpg" alt="Casa" draggable="false"></div>
+          <div class="mq-item"><img src="img/persianas-exteriores.jpg" alt="Exteriores" draggable="false"></div>
+          <div class="mq-item"><img src="img/segurlux-catalana-graduables-scaled.jpg" alt="Segurlux" draggable="false"></div>
+        </div>
+      </div>
+      <!-- Row 3: left → -->
+      <div class="mq-row" data-dir="1">
+        <div class="mq-track">
+          <div class="mq-item"><img src="img/catalana-persianas.jpg" alt="Persianas" draggable="false"></div>
+          <div class="mq-item"><img src="img/casa-catalana-graduables.jpg" alt="Casa" draggable="false"></div>
+          <div class="mq-item"><img src="img/catalana-de-graduables-persianas-scaled.jpg" alt="Fachada completa" draggable="false"></div>
+          <div class="mq-item"><img src="img/persiana-estandard-catalana.jpg" alt="Estàndard" draggable="false"></div>
+          <div class="mq-item"><img src="img/Persiana-Segurlux-catalana.jpg" alt="Segurlux catalana" draggable="false"></div>
+          <div class="mq-item"><img src="img/segurlux-catalana-scaled.jpg" alt="Segurlux" draggable="false"></div>
+          <div class="mq-item"><img src="img/metal-gm-catalana-graduables.jpg" alt="Metal GM" draggable="false"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Contacto" data-ca="Contacte">Contacto</div>
+        <h2 data-es="¿Hablamos de tu proyecto?" data-ca="Parlem del teu projecte?">¿Hablamos de tu proyecto?</h2>
+        <p data-es="Nuestro equipo técnico te asesorará sobre la mejor solución para tu necesidad." data-ca="El nostre equip tècnic t'assessorarà sobre la millor solució per a la teva necessitat.">Nuestro equipo técnico te asesorará sobre la mejor solución para tu necesidad.</p>
+      </div>
+      <div class="contacto-grid">
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre" data-es="Nombre" data-ca="Nom">Nombre</label>
+              <input type="text" id="nombre" name="nombre" required autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="mensaje" data-es="Cuéntanos tu proyecto" data-ca="Explica'ns el teu projecte">Cuéntanos tu proyecto</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-submit">
+            <span data-es="Enviar mensaje" data-ca="Enviar missatge">Enviar mensaje</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00CC88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-es="Mensaje enviado. Te contactaremos pronto." data-ca="Missatge enviat. Et contactarem aviat.">Mensaje enviado. Te contactaremos pronto.</span>
+          </div>
+        </form>
+        <div class="contact-info reveal reveal-right">
+          <div class="contact-card">
+            <div class="cicon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><strong data-es="Dirección" data-ca="Adreça">Dirección</strong><p>C/ Innovació, Bloc 1 - Nau 3<br>08711 Òdena (Barcelona)</p></div>
+          </div>
+          <div class="contact-card">
+            <div class="cicon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.59 3.47 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div><strong data-es="Teléfono" data-ca="Telèfon">Teléfono</strong><p><a href="tel:+34938056065">+34 93 805 60 65</a></p></div>
+          </div>
+          <div class="contact-card">
+            <div class="cicon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><strong>Email</strong><p><a href="mailto:info@catalanadegraduables.com">info@catalanadegraduables.com</a></p></div>
+          </div>
+          <div class="contact-card">
+            <div class="cicon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><strong data-es="Horario" data-ca="Horari">Horario</strong><p data-es="Lun – Vie: 8:00 – 18:00" data-ca="Dill – Div: 8:00 – 18:00">Lun – Vie: 8:00 – 18:00</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER PRE-FOOTER -->
+  <div class="photo-banner photo-banner-warm">
+    <div class="photo-banner-bg" style="background-image:url('img/catalana-de-graduables-persianas-scaled.jpg'); background-position: center 60%;"></div>
+    <div class="photo-banner-content" style="text-align:center; max-width:700px; left:50%; transform:translateX(-50%); position:relative;">
+      <div class="section-tag reveal" data-es="¿Tienes un proyecto?" data-ca="Tens un projecte?">¿Tienes un proyecto?</div>
+      <h2 class="reveal" data-es="Hablemos. Te asesoramos sin compromiso." data-ca="Parlem. T'assessorem sense compromís.">Hablemos. Te asesoramos sin compromiso.</h2>
+      <p class="reveal" data-es="Soluciones de control solar a medida para residencial, comercial e industrial en toda Cataluña." data-ca="Solucions de control solar a mida per a residencial, comercial i industrial a tot Catalunya.">Soluciones de control solar a medida para residencial, comercial e industrial en toda Cataluña.</p>
+      <div class="reveal" style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+        <a href="tel:+34938056065" class="btn-primary" data-es="Llamar ahora" data-ca="Trucar ara">Llamar ahora</a>
+        <a href="#contacto" class="btn-outline" data-es="Escribirnos" data-ca="Escriure'ns">Escribirnos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-blanc.png" alt="Catalana de Graduables" class="footer-logo">
+          <p data-es="Expertos en control solar y eficiencia energética desde 1990. Servicio técnico oficial de las principales marcas del sector." data-ca="Experts en control solar i eficiència energètica des de 1990. Servei tècnic oficial de les principals marques del sector.">Expertos en control solar y eficiencia energética desde 1990. Servicio técnico oficial de las principales marcas del sector.</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Navegación" data-ca="Navegació">Navegación</h5>
+          <ul>
+            <li><a href="#empresa" data-es="Empresa" data-ca="Empresa">Empresa</a></li>
+            <li><a href="#productos" data-es="Productos" data-ca="Productes">Productos</a></li>
+            <li><a href="#proyectos" data-es="Proyectos" data-ca="Projectes">Proyectos</a></li>
+            <li><a href="#contacto" data-es="Contacto" data-ca="Contacte">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Productos" data-ca="Productes">Productos</h5>
+          <ul>
+            <li><a href="#productos">Segurlux</a></li>
+            <li><a href="#productos">Orientlux</a></li>
+            <li><a href="#productos">MetalGM</a></li>
+            <li><a href="#productos" data-es="Automatismos" data-ca="Automatismes">Automatismos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Contacto" data-ca="Contacte">Contacto</h5>
+          <ul>
+            <li><a href="tel:+34938056065">+34 93 805 60 65</a></li>
+            <li><a href="mailto:info@catalanadegraduables.com">info@cdg.com</a></li>
+            <li>Òdena, Barcelona</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-es="© 2024 Catalana de Graduables · Todos los derechos reservados" data-ca="© 2024 Catalana de Graduables · Tots els drets reservats">© 2024 Catalana de Graduables · Todos los derechos reservados</p>
+        <div class="footer-lang">
+          <button class="lang-btn" data-lang="es">ES</button>
+          <span>|</span>
+          <button class="lang-btn" data-lang="ca">CA</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
