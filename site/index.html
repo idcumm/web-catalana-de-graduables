@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="page-trans"></div>
 
   <!-- NAVBAR -->
   <nav id="navbar">
@@ -164,9 +165,37 @@
     </div>
   </section>
 
+  <!-- COMPARADOR ANTES/DESPUÉS -->
+  <section id="comparador" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Comparador" data-ca="Comparador">Comparador</div>
+        <h2 data-es="Antes y Después" data-ca="Abans i Després">Antes y Después</h2>
+        <p data-es="Arrastra el divisor para ver el impacto de nuestras persianas." data-ca="Arrossega el divisor per veure l'impacte de les nostres persianes.">Arrastra el divisor para ver el impacto de nuestras persianas.</p>
+      </div>
+      <div class="cmp-wrap reveal" id="cmpWrap">
+        <div class="cmp-before">
+          <img src="img/home_holding_slider.jpg" alt="Antes" draggable="false">
+          <span class="cmp-label" data-es="Sin instalar" data-ca="Sense instal·lar">Sin instalar</span>
+        </div>
+        <div class="cmp-after" id="cmpAfter">
+          <img src="img/catalana-de-graduables-persianas-scaled.jpg" alt="Después" draggable="false">
+          <span class="cmp-label" data-es="Con persianas" data-ca="Amb persianes">Con persianas</span>
+        </div>
+        <div class="cmp-handle" id="cmpHandle">
+          <div class="cmp-line"></div>
+          <div class="cmp-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- PHOTO BANNER -->
   <div class="photo-banner">
-    <div class="photo-banner-bg"></div>
+    <div class="photo-banner-bg" style="background-image:url('img/catalana_de_graduables_subheader.jpg');"></div>
     <div class="photo-banner-content">
       <div class="section-tag reveal" data-es="Servicio técnico oficial" data-ca="Servei tècnic oficial">Servicio técnico oficial</div>
       <h2 class="reveal" data-es="Instalamos calidad en cada proyecto" data-ca="Instal·lem qualitat en cada projecte">Instalamos calidad en cada proyecto</h2>
@@ -278,6 +307,54 @@
     </div>
   </section>
 
+  <!-- MAPA DE PROYECTOS -->
+  <section id="mapa" class="section">
+    <div class="container">
+      <div class="mapa-grid">
+        <div class="mapa-text reveal">
+          <div class="section-tag" data-es="Cobertura" data-ca="Cobertura">Cobertura</div>
+          <h2 data-es="Presentes en toda Cataluña" data-ca="Presents a tota Catalunya">Presentes en toda Cataluña</h2>
+          <p data-es="Más de 30 años instalando soluciones de control solar en toda la geografía catalana, desde la Costa Brava hasta las Terres de l'Ebre." data-ca="Més de 30 anys instal·lant solucions de control solar a tota la geografia catalana, des de la Costa Brava fins a les Terres de l'Ebre.">Más de 30 años instalando soluciones de control solar en toda la geografía catalana, desde la Costa Brava hasta las Terres de l'Ebre.</p>
+          <div class="mapa-stats">
+            <div class="mapa-stat"><span class="mapa-num">4</span><span data-es="Provincias" data-ca="Províncies">Provincias</span></div>
+            <div class="mapa-stat"><span class="mapa-num">+50</span><span data-es="Municipios" data-ca="Municipis">Municipios</span></div>
+            <div class="mapa-stat"><span class="mapa-num">+1200</span><span data-es="Proyectos" data-ca="Projectes">Proyectos</span></div>
+          </div>
+        </div>
+        <div class="mapa-svg-wrap reveal reveal-right">
+          <div class="map-tooltip" id="mapTooltip"></div>
+          <svg class="mapa-svg" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+            <path class="cat-fill" d="M 61,13 L 89,23 L 130,28 L 165,47 L 198,64 L 232,71 L 291,61 L 320,74 L 354,71 L 384,88 L 394,119 L 386,158 L 371,190 L 352,205 L 332,230 L 290,249 L 253,265 L 232,285 L 198,310 L 137,312 L 118,339 L 101,362 L 89,383 L 71,410 L 51,420 L 23,420 L 0,407 L 0,388 L 4,352 L 9,307 L 17,254 L 29,204 L 38,155 L 44,105 L 51,57 Z"/>
+            <path class="cat-border" d="M 61,13 L 89,23 L 130,28 L 165,47 L 198,64 L 232,71 L 291,61 L 320,74 L 354,71 L 384,88 L 394,119 L 386,158 L 371,190 L 352,205 L 332,230 L 290,249 L 253,265 L 232,285 L 198,310 L 137,312 L 118,339 L 101,362 L 89,383 L 71,410 L 51,420 L 23,420 L 0,407 L 0,388 L 4,352 L 9,307 L 17,254 L 29,204 L 38,155 L 44,105 L 51,57 Z"/>
+            <g class="map-dot-group" data-city="Girona" data-desc="Costa Brava · Alt Empordà">
+              <circle class="map-pulse" cx="336" cy="166" r="16"/><circle class="map-dot" cx="336" cy="166" r="7"/>
+            </g>
+            <g class="map-dot-group" data-city="Verges" data-desc="Premium Store 90">
+              <circle class="map-pulse" cx="368" cy="143" r="11"/><circle class="map-dot map-dot-sm" cx="368" cy="143" r="5"/>
+            </g>
+            <g class="map-dot-group" data-city="Tossa de Mar" data-desc="Obra residencial · Costa Brava">
+              <circle class="map-pulse" cx="358" cy="207" r="11"/><circle class="map-dot map-dot-sm" cx="358" cy="207" r="5"/>
+            </g>
+            <g class="map-dot-group" data-city="Barcelona" data-desc="Zona Metropolitana · +400 proyectos">
+              <circle class="map-pulse" cx="253" cy="277" r="20"/><circle class="map-dot" cx="253" cy="277" r="9"/>
+            </g>
+            <g class="map-dot-group" data-city="Òdena — Sede Central" data-desc="Fundada en 1990 · Anoia">
+              <circle class="map-pulse map-pulse-hq" cx="183" cy="232" r="18"/><circle class="map-dot map-dot-hq" cx="183" cy="232" r="8"/>
+            </g>
+            <g class="map-dot-group" data-city="Manresa" data-desc="Bages · Proyectos industriales">
+              <circle class="map-pulse" cx="209" cy="213" r="11"/><circle class="map-dot map-dot-sm" cx="209" cy="213" r="5"/>
+            </g>
+            <g class="map-dot-group" data-city="Tarragona" data-desc="Camp de Tarragona · Zona sur">
+              <circle class="map-pulse" cx="137" cy="326" r="15"/><circle class="map-dot" cx="137" cy="326" r="7"/>
+            </g>
+            <g class="map-dot-group" data-city="Lleida" data-desc="Terres de Lleida · Segrià">
+              <circle class="map-pulse" cx="58" cy="234" r="13"/><circle class="map-dot" cx="58" cy="234" r="6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- CONTACTO -->
   <section id="contacto" class="section section-alt">
