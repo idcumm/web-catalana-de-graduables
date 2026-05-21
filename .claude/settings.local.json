@@ -45,7 +45,9 @@
       "Bash(curl -sO \"https://www.catalanadegraduables.com/wp-content/uploads/segurlux-catalana-scaled.jpg\")",
       "Bash(curl -sO \"https://www.catalanadegraduables.com/wp-content/uploads/Persiana-Segurlux-catalana.jpg\")",
       "Bash(curl -sO \"https://www.catalanadegraduables.com/wp-content/uploads/metal-gm-catalana-graduables.jpg\")",
-      "Bash(curl -sO \"https://www.catalanadegraduables.com/wp-content/uploads/persianas-autoblocants-microperforadas.jpg\")"
+      "Bash(curl -sO \"https://www.catalanadegraduables.com/wp-content/uploads/persianas-autoblocants-microperforadas.jpg\")",
+      "Bash(ffprobe -v quiet -print_format json -show_streams /home/idcum/other/cgweb/site/img/video.mp4)",
+      "Bash(ffprobe /home/idcum/other/cgweb/site/img/video.mp4)"
     ]
   }
 }

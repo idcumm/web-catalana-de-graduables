@@ -36,14 +36,13 @@
     if (Math.abs(p - lastProgress) < 0.0001) return;
     lastProgress = p;
 
-    // ── 1. Persiana zoom: scale 1 → 5 over 0..0.82
-    const zoomT = easeIn(range(p, 0, 0.82));
-    const scale = 1 + zoomT * 4;
-    jextBg.style.transform = `scale(${scale})`;
+    // ── 1. Scrub video from start → end over scroll 0..0.82
+    const videoT = range(p, 0, 0.82);
+    if (jextBg.readyState >= 2 && jextBg.duration) {
+      jextBg.currentTime = videoT * jextBg.duration;
+    }
 
-    // ── 2. Exterior layer fades out 0.70..0.88
-    const extFadeOut = easeOut(range(p, 0.70, 0.88));
-    document.getElementById('jext-layer').style.opacity = 1 - extFadeOut;
+    // ── 2. Exterior layer stays visible — video last frame is the interior bg
 
     // ── 3. Warm amber light rises 0.35..0.65, fades 0.65..0.82
     const warmIn  = easeInOut(range(p, 0.35, 0.60));

@@ -51,9 +51,11 @@
   <!-- JOURNEY: scroll-driven persiana transition (350vh) -->
   <div id="journey">
     <div id="jframe">
-      <!-- Layer 1: Exterior persiana photo (zooms in) -->
+      <!-- Layer 1: Exterior persiana video (zooms in via scroll-scrub) -->
       <div id="jext-layer">
-        <div id="jext-bg"></div>
+        <video id="jext-bg" muted playsinline preload="auto" disablepictureinpicture>
+          <source src="img/video.mp4" type="video/mp4">
+        </video>
         <div id="jext-vignette"></div>
       </div>
       <!-- Layer 2: Warm amber light (filters through slats) -->
