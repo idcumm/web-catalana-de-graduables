@@ -44,10 +44,7 @@
 
     // ── 2. Exterior layer stays visible — video last frame is the interior bg
 
-    // ── 3. Warm amber light rises 0.35..0.65, fades 0.65..0.82
-    const warmIn  = easeInOut(range(p, 0.35, 0.60));
-    const warmOut = easeInOut(range(p, 0.60, 0.82));
-    jwarm.style.opacity = warmIn * (1 - warmOut);
+    jwarm.style.opacity = 0;
 
     // ── 4. Interior layer fades in 0.68..0.90
     const intIn = easeOut(range(p, 0.68, 0.90));
