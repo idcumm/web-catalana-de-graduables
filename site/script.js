@@ -568,3 +568,40 @@
   document.getElementById('cookieAccept').addEventListener('click', () => dismiss('all'));
   document.getElementById('cookieReject').addEventListener('click', () => dismiss('essential'));
 })();
+
+/* ===== TESTIMONIALS SLIDER ===== */
+(function () {
+  const slider = document.getElementById('testSlider');
+  if (!slider) return;
+  const dots = document.querySelectorAll('.test-dot');
+  const total = slider.children.length;
+  let cur = 0, timer;
+
+  function goTo(n) {
+    cur = (n + total) % total;
+    slider.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }
+
+  function reset() { clearInterval(timer); timer = setInterval(() => goTo(cur + 1), 5000); }
+
+  document.getElementById('testPrev').addEventListener('click', () => { goTo(cur - 1); reset(); });
+  document.getElementById('testNext').addEventListener('click', () => { goTo(cur + 1); reset(); });
+  dots.forEach(d => d.addEventListener('click', () => { goTo(+d.dataset.idx); reset(); }));
+  reset();
+})();
+
+/* ===== GALLERY FILTER ===== */
+(function () {
+  const btns = document.querySelectorAll('.filter-btn');
+  if (!btns.length) return;
+  const cards = document.querySelectorAll('.proj-card');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.filter;
+      cards.forEach(card => card.classList.toggle('hidden', cat !== 'all' && card.dataset.category !== cat));
+    });
+  });
+})();
