@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Segurlux — Persiana graduable de aluminio con sistema autoblocante. Control solar, privacidad y seguridad en un solo producto. Catalana de Graduables.">
+  <title>Segurlux — Catalana de Graduables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Product page overrides ── */
+    body { padding-top: 0; }
+
+    .prod-hero {
+      position: relative; height: 70vh; min-height: 480px;
+      overflow: hidden; display: flex; align-items: flex-end;
+    }
+    .prod-hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('img/segurlux-proyecto.jpg');
+      background-size: cover; background-position: center 40%;
+    }
+    .prod-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.90) 0%, rgba(8,8,8,0.45) 50%, rgba(8,8,8,0.15) 100%);
+    }
+    .prod-hero-content {
+      position: relative; z-index: 1; width: 100%; padding: 60px 40px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .prod-breadcrumb {
+      font-size: 0.8rem; color: var(--text-2); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .prod-breadcrumb a { color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+    .prod-breadcrumb a:hover { color: var(--accent); }
+    .prod-breadcrumb span { opacity: 0.5; }
+    .prod-hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 800;
+      line-height: 1; color: var(--text); margin: 0 0 16px;
+      letter-spacing: -0.03em;
+    }
+    .prod-hero h1 em { font-style: normal; color: var(--accent); }
+    .prod-hero-sub {
+      font-size: 1.1rem; color: var(--text-2); max-width: 560px; line-height: 1.6;
+    }
+    .prod-hero-badges {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+    }
+    .prod-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 20px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.78rem; font-weight: 600; color: var(--text); letter-spacing: 0.04em;
+    }
+    .prod-badge.accent { background: rgba(200,150,62,0.15); border-color: rgba(200,150,62,0.35); color: var(--accent); }
+
+    /* ── Intro ── */
+    .prod-intro { padding: 80px 0; }
+    .prod-intro-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .prod-intro-img { border-radius: 12px; overflow: hidden; }
+    .prod-intro-img img { width: 100%; height: 420px; object-fit: cover; display: block; }
+    .prod-intro-text h2 {
+      font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700;
+      color: var(--text); margin-bottom: 20px; line-height: 1.2; letter-spacing: -0.02em;
+    }
+    .prod-intro-text p { color: var(--text-2); line-height: 1.8; margin-bottom: 16px; }
+    .prod-intro-text p strong { color: var(--text); }
+
+    /* ── Features ── */
+    .prod-features { padding: 80px 0; }
+    .prod-features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+    }
+    .prod-feat {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 32px 28px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .prod-feat:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .prod-feat-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(200,150,62,0.12); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; margin-bottom: 18px;
+    }
+    .prod-feat h4 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .prod-feat p { font-size: 0.875rem; color: var(--text-2); line-height: 1.65; margin: 0; }
+
+    /* ── Specs ── */
+    .prod-specs { padding: 80px 0; }
+    .prod-specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px;
+    }
+    .prod-specs-block h4 {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 20px;
+    }
+    .prod-table { width: 100%; border-collapse: collapse; }
+    .prod-table tr { border-bottom: 1px solid var(--border); }
+    .prod-table tr:last-child { border-bottom: none; }
+    .prod-table td {
+      padding: 12px 0; font-size: 0.875rem; color: var(--text-2); vertical-align: top;
+    }
+    .prod-table td:first-child { color: var(--text); font-weight: 500; width: 55%; }
+    .prod-table th {
+      padding: 10px 0; font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-2); border-bottom: 1px solid var(--border); text-align: left;
+    }
+
+    /* ── Finishes ── */
+    .prod-finishes { padding: 80px 0; }
+    .prod-finishes-text { max-width: 560px; }
+    .prod-finishes-text p { color: var(--text-2); line-height: 1.8; }
+    .finish-items {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .finish-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 18px; border-radius: 8px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 0.875rem; color: var(--text); font-weight: 500;
+    }
+    .finish-swatch {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.15);
+    }
+
+    /* ── Gallery ── */
+    .prod-gallery { padding: 80px 0; }
+    .prod-gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px;
+    }
+    .prod-gallery-item {
+      border-radius: 10px; overflow: hidden; aspect-ratio: 4/3;
+      cursor: zoom-in;
+    }
+    .prod-gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.4s;
+    }
+    .prod-gallery-item:hover img { transform: scale(1.04); }
+    .prod-gallery-item.tall { grid-row: span 2; aspect-ratio: auto; min-height: 300px; }
+
+    /* ── CTA ── */
+    .prod-cta {
+      padding: 100px 0; text-align: center;
+      background: linear-gradient(135deg, rgba(200,150,62,0.08) 0%, transparent 60%);
+      border-top: 1px solid var(--border);
+    }
+    .prod-cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+      color: var(--text); margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .prod-cta p { color: var(--text-2); max-width: 500px; margin: 0 auto 40px; line-height: 1.7; }
+    .prod-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .prod-intro-grid { grid-template-columns: 1fr; gap: 40px; }
+      .prod-intro-img { order: -1; }
+      .prod-features-grid { grid-template-columns: repeat(2, 1fr); }
+      .prod-specs-grid { grid-template-columns: 1fr; }
+      .prod-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .prod-gallery-item.tall { grid-row: span 1; }
+    }
+    @media (max-width: 600px) {
+      .prod-hero-content { padding: 40px 20px; }
+      .prod-features-grid { grid-template-columns: 1fr; }
+      .prod-gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="page-trans"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="logo-blanc.png" alt="Catalana de Graduables">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#empresa" data-es="Empresa" data-ca="Empresa" class="nav-link">Empresa</a>
+        <a href="index.html#productos" data-es="Productos" data-ca="Productes" class="nav-link active-nav">Productos</a>
+        <a href="index.html#proyectos" data-es="Proyectos" data-ca="Projectes" class="nav-link">Proyectos</a>
+        <a href="index.html#contacto" data-es="Contacto" data-ca="Contacte" class="nav-link">Contacto</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <span class="lang-sep">|</span>
+          <button class="lang-btn" data-lang="ca">CA</button>
+        </div>
+        <a href="index.html#contacto" class="btn-nav" data-es="Presupuesto" data-ca="Pressupost">Presupuesto</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html#empresa" data-es="Empresa" data-ca="Empresa" class="nav-link">Empresa</a>
+      <a href="index.html#productos" data-es="Productos" data-ca="Productes" class="nav-link">Productos</a>
+      <a href="index.html#proyectos" data-es="Proyectos" data-ca="Projectes" class="nav-link">Proyectos</a>
+      <a href="index.html#contacto" data-es="Contacto" data-ca="Contacte" class="nav-link">Contacto</a>
+      <a href="index.html#contacto" class="btn-primary" data-es="Solicitar Presupuesto" data-ca="Sol·licitar Pressupost">Solicitar Presupuesto</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="prod-hero">
+    <div class="prod-hero-bg"></div>
+    <div class="prod-hero-overlay"></div>
+    <div class="prod-hero-content container">
+      <div class="prod-breadcrumb">
+        <a href="index.html" data-es="Inicio" data-ca="Inici">Inicio</a>
+        <span>›</span>
+        <a href="index.html#productos" data-es="Productos" data-ca="Productes">Productos</a>
+        <span>›</span>
+        <span style="color:var(--text)">Segurlux</span>
+      </div>
+      <h1 data-es="Segurlux" data-ca="Segurlux">Segurlux</h1>
+      <p class="prod-hero-sub" data-es="El equilibrio perfecto entre persiana de seguridad y persiana graduable. Ventilación, luz, privacidad y seguridad en un solo producto." data-ca="L'equilibri perfecte entre persiana de seguretat i persiana graduable. Ventilació, llum, privacitat i seguretat en un sol producte.">El equilibrio perfecto entre persiana de seguridad y persiana graduable. Ventilación, luz, privacidad y seguridad en un solo producto.</p>
+      <div class="prod-hero-badges">
+        <span class="prod-badge accent" data-es="Alta Seguridad" data-ca="Alta Seguretat">Alta Seguridad</span>
+        <span class="prod-badge" data-es="Aluminio Extruido" data-ca="Alumini Extruït">Aluminio Extruido</span>
+        <span class="prod-badge" data-es="Manual o Motorizado" data-ca="Manual o Motoritzat">Manual o Motorizado</span>
+        <span class="prod-badge" data-es="Hasta 3 m de ancho" data-ca="Fins a 3 m d'amplada">Hasta 3 m de ancho</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="prod-intro section">
+    <div class="container">
+      <div class="prod-intro-grid">
+        <div class="prod-intro-text reveal">
+          <div class="section-tag" data-es="Descripción del producto" data-ca="Descripció del producte">Descripción del producto</div>
+          <h2 data-es="Seguridad y control solar en un mismo sistema" data-ca="Seguretat i control solar en un mateix sistema">Seguridad y control solar en un mismo sistema</h2>
+          <p data-es="El Segurlux es un sistema de persiana autoblocante que permite ventilar, controlar la luz natural, mantener la privacidad y garantizar la seguridad de forma simultánea, incluso con la persiana parcialmente bajada." data-ca="El Segurlux és un sistema de persiana autoblocant que permet ventilar, controlar la llum natural, mantenir la privacitat i garantir la seguretat de forma simultània, fins i tot amb la persiana parcialment abaixada.">El Segurlux es un sistema de persiana autoblocante que permite ventilar, controlar la luz natural, mantener la privacidad y garantizar la seguridad de forma simultánea, incluso con la persiana parcialmente bajada.</p>
+          <p data-es="El mecanismo no requiere componentes sofisticados ni cadenas delicadas, lo que minimiza las necesidades de mantenimiento. Disponible con accionamiento manual o motorizado —se recomienda la motorización— con posibilidad de programar múltiples posiciones de memoria." data-ca="El mecanisme no requereix components sofisticats ni cadenes delicades, cosa que minimitza les necessitats de manteniment. Disponible amb accionament manual o motoritzat —es recomana la motorització— amb possibilitat de programar múltiples posicions de memòria.">El mecanismo no requiere componentes sofisticados ni cadenas delicadas, lo que minimiza las necesidades de mantenimiento. Disponible con accionamiento manual o motorizado —se recomienda la motorización— con posibilidad de programar múltiples posiciones de memoria.</p>
+          <p data-es="Se puede instalar tanto en obra nueva como en sustitución de persianas existentes, con caja de persiana de aluminio sin necesidad de cajón estructural." data-ca="Es pot instal·lar tant en obra nova com en substitució de persianes existents, amb caixa de persiana d'alumini sense necessitat de calaix estructural.">Se puede instalar tanto en obra nueva como en sustitución de persianas existentes, con caja de persiana de aluminio sin necesidad de cajón estructural.</p>
+        </div>
+        <div class="prod-intro-img reveal">
+          <img src="img/segurlux-catalana-graduables-scaled.jpg" alt="Persiana Segurlux instalada">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="prod-features section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Características" data-ca="Característiques">Características</div>
+        <h2 data-es="Todo lo que necesitas en una persiana" data-ca="Tot el que necessites en una persiana">Todo lo que necesitas en una persiana</h2>
+      </div>
+      <div class="prod-features-grid">
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">🔒</div>
+          <h4 data-es="Sistema autoblocante" data-ca="Sistema autoblocant">Sistema autoblocante</h4>
+          <p data-es="Se bloquea de forma segura en cualquier posición, sin necesidad de cadenas ni componentes delicados. Máxima seguridad con mínimo mantenimiento." data-ca="Es bloqueja de forma segura en qualsevol posició, sense necessitat de cadenes ni components delicats. Màxima seguretat amb mínim manteniment.">Se bloquea de forma segura en cualquier posición, sin necesidad de cadenas ni componentes delicados. Máxima seguridad con mínimo mantenimiento.</p>
+        </div>
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">☀️</div>
+          <h4 data-es="Control solar avanzado" data-ca="Control solar avançat">Control solar avanzado</h4>
+          <p data-es="El diseño de las lamas evita el efecto invernadero manteniendo visión frontal. Reduce significativamente las necesidades de aire acondicionado." data-ca="El disseny de les làmines evita l'efecte hivernacle mantenint visió frontal. Redueix significativament les necessitats d'aire condicionat.">El diseño de las lamas evita el efecto invernadero manteniendo visión frontal. Reduce significativamente las necesidades de aire acondicionado.</p>
+        </div>
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">🌬️</div>
+          <h4 data-es="Ventilación y privacidad" data-ca="Ventilació i privacitat">Ventilación y privacidad</h4>
+          <p data-es="Orientación de lamas ajustable para controlar simultáneamente la entrada de aire, la luz natural y el grado de privacidad interior." data-ca="Orientació de làmines ajustable per controlar simultàniament l'entrada d'aire, la llum natural i el grau de privacitat interior.">Orientación de lamas ajustable para controlar simultáneamente la entrada de aire, la luz natural y el grado de privacidad interior.</p>
+        </div>
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">⚙️</div>
+          <h4 data-es="Motorización inteligente" data-ca="Motorització intel·ligent">Motorización inteligente</h4>
+          <p data-es="Compatible con sistemas domóticos y asistentes de voz. Permite programar posiciones de memoria para distintos momentos del día." data-ca="Compatible amb sistemes domòtics i assistents de veu. Permet programar posicions de memòria per a diferents moments del dia.">Compatible con sistemas domóticos y asistentes de voz. Permite programar posiciones de memoria para distintos momentos del día.</p>
+        </div>
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">🌡️</div>
+          <h4 data-es="Aislamiento térmico" data-ca="Aïllament tèrmic">Aislamiento térmico</h4>
+          <p data-es="En modo invierno, las lamas cerradas crean una cámara de aire que actúa como barrera térmica, reduciendo la pérdida de calor interior." data-ca="En mode hivern, les làmines tancades creen una cambra d'aire que actua com a barrera tèrmica, reduint la pèrdua de calor interior.">En modo invierno, las lamas cerradas crean una cámara de aire que actúa como barrera térmica, reduciendo la pérdida de calor interior.</p>
+        </div>
+        <div class="prod-feat reveal">
+          <div class="prod-feat-icon">🏗️</div>
+          <h4 data-es="Instalación flexible" data-ca="Instal·lació flexible">Instalación flexible</h4>
+          <p data-es="Apto para obra nueva y renovación. Montaje interior o exterior con caja de aluminio. No requiere cajón estructural, minimizando el impacto en la obra." data-ca="Apte per a obra nova i renovació. Muntatge interior o exterior amb caixa d'alumini. No requereix calaix estructural, minimitzant l'impacte en l'obra.">Apto para obra nueva y renovación. Montaje interior o exterior con caja de aluminio. No requiere cajón estructural, minimizando el impacte en l'obra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="prod-specs section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Especificaciones técnicas" data-ca="Especificacions tècniques">Especificaciones técnicas</div>
+        <h2 data-es="Datos técnicos" data-ca="Dades tècniques">Datos técnicos</h2>
+      </div>
+      <div class="prod-specs-grid">
+        <div class="prod-specs-block reveal">
+          <h4 data-es="Características generales" data-ca="Característiques generals">Características generales</h4>
+          <table class="prod-table">
+            <tr>
+              <td data-es="Ancho máximo" data-ca="Amplada màxima">Ancho máximo</td>
+              <td>3.000 mm</td>
+            </tr>
+            <tr>
+              <td data-es="Material" data-ca="Material">Material</td>
+              <td data-es="Perfiles de aluminio extruido" data-ca="Perfils d'alumini extruït">Perfiles de aluminio extruido</td>
+            </tr>
+            <tr>
+              <td data-es="Peso" data-ca="Pes">Peso</td>
+              <td data-es="12 kg/m²" data-ca="12 kg/m²">12 kg/m²</td>
+            </tr>
+            <tr>
+              <td data-es="Densidad de lamas" data-ca="Densitat de làmines">Densidad de lamas</td>
+              <td data-es="17,5 lamas/metro de altura" data-ca="17,5 làmines/metre d'alçada">17,5 lamas/metro de altura</td>
+            </tr>
+            <tr>
+              <td data-es="Distancia mínima entre lamas" data-ca="Distància mínima entre làmines">Distancia mínima entre lamas</td>
+              <td>57 mm</td>
+            </tr>
+            <tr>
+              <td data-es="Refuerzo (≥120 cm)" data-ca="Reforç (≥120 cm)">Refuerzo (≥120 cm)</td>
+              <td data-es="1 nervio obligatorio" data-ca="1 nervi obligatori">1 nervio obligatorio</td>
+            </tr>
+            <tr>
+              <td data-es="Refuerzo (≥220 cm)" data-ca="Reforç (≥220 cm)">Refuerzo (≥220 cm)</td>
+              <td data-es="2 nervios obligatorios" data-ca="2 nervis obligatoris">2 nervios obligatorios</td>
+            </tr>
+          </table>
+        </div>
+        <div class="prod-specs-block reveal">
+          <h4 data-es="Diámetro de rodillo según ancho" data-ca="Diàmetre de rodet segons amplada">Diámetro de rodillo según ancho</h4>
+          <table class="prod-table">
+            <thead>
+              <tr>
+                <th data-es="Ancho ventana (mm)" data-ca="Amplada finestra (mm)">Ancho ventana (mm)</th>
+                <th data-es="Diámetro rodillo (mm)" data-ca="Diàmetre rodet (mm)">Diámetro rodillo (mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1.600</td><td>190</td></tr>
+              <tr><td>1.800</td><td>200</td></tr>
+              <tr><td>2.000</td><td>215</td></tr>
+              <tr><td>2.200</td><td>225</td></tr>
+              <tr><td>2.400</td><td>238</td></tr>
+              <tr><td>2.500</td><td>245</td></tr>
+              <tr><td>2.800</td><td>260</td></tr>
+              <tr><td>3.000</td><td>270</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINISHES -->
+  <section class="prod-finishes section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Acabados" data-ca="Acabats">Acabados</div>
+        <h2 data-es="Personalización total" data-ca="Personalització total">Personalización total</h2>
+      </div>
+      <div class="prod-finishes-text reveal">
+        <p data-es="El Segurlux está disponible en cualquier color RAL lacado o color personalizado. Para mayor durabilidad se recomiendan los acabados texturizados. También disponible con láminas de imitación madera para integrarse en entornos residenciales de diseño." data-ca="El Segurlux està disponible en qualsevol color RAL lacat o color personalitzat. Per a major durabilitat es recomanen els acabats texturitzats. També disponible amb làmines d'imitació fusta per integrar-se en entorns residencials de disseny.">El Segurlux está disponible en cualquier color RAL lacado o color personalizado. Para mayor durabilidad se recomiendan los acabados texturizados. También disponible con láminas de imitación madera para integrarse en entornos residenciales de diseño.</p>
+        <div class="finish-items">
+          <div class="finish-item">
+            <div class="finish-swatch" style="background:#f5f0eb;"></div>
+            <span data-es="Blanco RAL 9016" data-ca="Blanc RAL 9016">Blanco RAL 9016</span>
+          </div>
+          <div class="finish-item">
+            <div class="finish-swatch" style="background:#3a3a3a;"></div>
+            <span data-es="Antracita RAL 7016" data-ca="Antracita RAL 7016">Antracita RAL 7016</span>
+          </div>
+          <div class="finish-item">
+            <div class="finish-swatch" style="background:#c8963e;"></div>
+            <span data-es="Imitación madera" data-ca="Imitació fusta">Imitación madera</span>
+          </div>
+          <div class="finish-item">
+            <div class="finish-swatch" style="background: linear-gradient(135deg, #d4d4d4, #888); border: none;"></div>
+            <span data-es="Color RAL personalizado" data-ca="Color RAL personalitzat">Color RAL personalizado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="prod-gallery section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag" data-es="Galería" data-ca="Galeria">Galería</div>
+        <h2 data-es="Segurlux en proyectos reales" data-ca="Segurlux en projectes reals">Segurlux en proyectos reales</h2>
+      </div>
+      <div class="prod-gallery-grid">
+        <div class="prod-gallery-item tall reveal">
+          <img src="img/segurlux-proyecto.jpg" alt="Proyecto Segurlux" draggable="false">
+        </div>
+        <div class="prod-gallery-item reveal">
+          <img src="img/Persiana-Segurlux-catalana.jpg" alt="Persiana Segurlux" draggable="false">
+        </div>
+        <div class="prod-gallery-item reveal">
+          <img src="img/segurlux-catalana-scaled.jpg" alt="Segurlux Catalana" draggable="false">
+        </div>
+        <div class="prod-gallery-item reveal">
+          <img src="img/persianes-de-seguretat.jpg" alt="Persianes de seguretat" draggable="false">
+        </div>
+        <div class="prod-gallery-item reveal">
+          <img src="img/segurlux-catalana-graduables-scaled.jpg" alt="Segurlux instalado" draggable="false">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="prod-cta">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-tag" data-es="¿Interesado?" data-ca="Interessat?">¿Interesado?</div>
+        <h2 data-es="Solicita tu presupuesto sin compromiso" data-ca="Sol·licita el teu pressupost sense compromís">Solicita tu presupuesto sin compromiso</h2>
+        <p data-es="Nuestro equipo técnico te asesora y te proporciona una solución adaptada a tu proyecto. Sin costes ocultos ni esperas." data-ca="El nostre equip tècnic t'assessora i et proporciona una solució adaptada al teu projecte. Sense costos ocults ni esperes.">Nuestro equipo técnico te asesora y te proporciona una solución adaptada a tu proyecto. Sin costes ocultos ni esperas.</p>
+        <div class="prod-cta-btns">
+          <a href="index.html#contacto" class="btn-primary" data-es="Solicitar presupuesto" data-ca="Sol·licitar pressupost">Solicitar presupuesto</a>
+          <a href="tel:+34938056065" class="btn-outline" data-es="Llamar: 93 805 60 65" data-ca="Trucar: 93 805 60 65">Llamar: 93 805 60 65</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-blanc.png" alt="Catalana de Graduables" class="footer-logo">
+          <p data-es="Expertos en control solar y eficiencia energética desde 1990. Servicio técnico oficial de las principales marcas del sector." data-ca="Experts en control solar i eficiència energètica des de 1990. Servei tècnic oficial de les principals marques del sector.">Expertos en control solar y eficiencia energética desde 1990. Servicio técnico oficial de las principales marcas del sector.</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Navegación" data-ca="Navegació">Navegación</h5>
+          <ul>
+            <li><a href="index.html#empresa" data-es="Empresa" data-ca="Empresa">Empresa</a></li>
+            <li><a href="index.html#productos" data-es="Productos" data-ca="Productes">Productos</a></li>
+            <li><a href="index.html#proyectos" data-es="Proyectos" data-ca="Projectes">Proyectos</a></li>
+            <li><a href="index.html#contacto" data-es="Contacto" data-ca="Contacte">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Productos" data-ca="Productes">Productos</h5>
+          <ul>
+            <li><a href="segurlux.html">Segurlux</a></li>
+            <li><a href="index.html#productos">Orientlux</a></li>
+            <li><a href="index.html#productos">MetalGM</a></li>
+            <li><a href="index.html#productos" data-es="Automatismos" data-ca="Automatismes">Automatismos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-es="Contacto" data-ca="Contacte">Contacto</h5>
+          <ul>
+            <li><a href="tel:+34938056065">+34 93 805 60 65</a></li>
+            <li><a href="mailto:info@catalanadegraduables.com">info@cdg.com</a></li>
+            <li>Òdena, Barcelona</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-es="© 2024 Catalana de Graduables · Todos los derechos reservados" data-ca="© 2024 Catalana de Graduables · Tots els drets reservats">© 2024 Catalana de Graduables · Todos los derechos reservados</p>
+        <div class="footer-lang">
+          <button class="lang-btn" data-lang="es">ES</button>
+          <span>|</span>
+          <button class="lang-btn" data-lang="ca">CA</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <button id="lightboxClose" aria-label="Cerrar">&#x2715;</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Gallery images open in lightbox
+    document.querySelectorAll('.prod-gallery-item img').forEach(img => {
+      img.addEventListener('click', () => {
+        if (window._lightboxOpen) window._lightboxOpen(img.src, img.alt);
+      });
+    });
+  </script>
+</body>
+</html>

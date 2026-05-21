@@ -1,6 +1,7 @@
 /* ===== SCROLL JOURNEY ===== */
 (function () {
   const journey = document.getElementById('journey');
+  if (!journey) return;
   const jframe = document.getElementById('jframe');
   const jextBg = document.getElementById('jext-bg');
   const jwarm = document.getElementById('jwarm-layer');
@@ -97,7 +98,7 @@
     let vel = 0;
     let dragging = false;
     let hovered = false;
-    let dragStartX = 0, dragStartPos = 0;
+    let dragStartX = 0, dragStartY = 0, dragStartPos = 0;
     let prevDragX = 0, prevDragTime = 0, dragVel = 0;
 
     function sw() { return track.scrollWidth / 2; }
@@ -114,9 +115,10 @@
       track.style.transform = `translateX(${tx}px)`;
     }
 
-    function startDrag(clientX) {
+    function startDrag(clientX, clientY) {
       dragging = true;
       dragStartX = clientX;
+      dragStartY = clientY;
       dragStartPos = pos;
       prevDragX = clientX;
       prevDragTime = performance.now();
@@ -161,12 +163,31 @@
 
     row.addEventListener('mouseenter', () => { hovered = true; });
     row.addEventListener('mouseleave', () => { hovered = false; });
-    row.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.clientX); });
+    row.addEventListener('mousedown', e => { e.preventDefault(); startDrag(e.clientX, e.clientY); });
     window.addEventListener('mousemove', e => moveDrag(e.clientX));
-    window.addEventListener('mouseup', endDrag);
-    row.addEventListener('touchstart', e => startDrag(e.touches[0].clientX), { passive: true });
+    window.addEventListener('mouseup', e => {
+      if (!dragging) return;
+      const isClick = Math.abs(e.clientX - dragStartX) < 6 && Math.abs(e.clientY - dragStartY) < 6;
+      endDrag();
+      if (isClick && window._lightboxOpen) {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        if (el && el.tagName === 'IMG' && el.closest('.mq-item'))
+          window._lightboxOpen(el.src, el.alt);
+      }
+    });
+    row.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
     row.addEventListener('touchmove', e => { e.preventDefault(); moveDrag(e.touches[0].clientX); }, { passive: false });
-    row.addEventListener('touchend', endDrag);
+    row.addEventListener('touchend', e => {
+      if (!dragging) return;
+      const t = e.changedTouches[0];
+      const isClick = Math.abs(t.clientX - dragStartX) < 10 && Math.abs(t.clientY - dragStartY) < 10;
+      endDrag();
+      if (isClick && window._lightboxOpen) {
+        const el = document.elementFromPoint(t.clientX, t.clientY);
+        if (el && el.tagName === 'IMG' && el.closest('.mq-item'))
+          window._lightboxOpen(el.src, el.alt);
+      }
+    });
 
     tick();
   });
@@ -318,8 +339,15 @@
 (function () {
   const sections = ['empresa', 'productos', 'proyectos', 'contacto'].map(id => document.getElementById(id));
   const links = document.querySelectorAll('.nav-links .nav-link');
+  const journey = document.getElementById('journey');
 
   window.addEventListener('scroll', () => {
+    // No active link while still inside the journey video
+    if (journey && window.scrollY < journey.offsetHeight - window.innerHeight) {
+      links.forEach(l => l.classList.remove('active-nav'));
+      return;
+    }
+
     const scrollY = window.scrollY + 120;
     sections.forEach((sec, i) => {
       if (sec && sec.offsetTop <= scrollY && sec.offsetTop + sec.offsetHeight > scrollY) {
@@ -328,6 +356,44 @@
       }
     });
   }, { passive: true });
+})();
+
+/* ===== PRODUCT CARDS CLICKABLE ===== */
+(function () {
+  document.querySelectorAll('.product-card').forEach(card => {
+    const link = card.querySelector('.product-link');
+    if (!link) return;
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      window.location.href = link.href;
+    });
+  });
+})();
+
+/* ===== LIGHTBOX ===== */
+(function () {
+  const lb    = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbClose = document.getElementById('lightboxClose');
+  if (!lb) return;
+
+  function open(src, alt) {
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  window._lightboxOpen = open;
+
+  lbClose.addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 })();
 
 /* ===== PAGE TRANSITION ===== */
@@ -346,29 +412,6 @@
   });
 })();
 
-/* ===== PARALLAX PHOTO-BANNERS ===== */
-(function () {
-  const banners = document.querySelectorAll('.photo-banner');
-  if (!banners.length) return;
-
-  let rafId = null;
-
-  function update() {
-    rafId = null;
-    const viewH = window.innerHeight;
-    banners.forEach(banner => {
-      const bg = banner.querySelector('.photo-banner-bg');
-      if (!bg) return;
-      const rect = banner.getBoundingClientRect();
-      const centerY = rect.top + rect.height / 2;
-      const offset = (centerY - viewH / 2) * 0.3;
-      bg.style.transform = `translateY(${offset}px)`;
-    });
-  }
-
-  window.addEventListener('scroll', () => { if (!rafId) rafId = requestAnimationFrame(update); }, { passive: true });
-  update();
-})();
 
 /* ===== COMPARADOR ===== */
 (function () {

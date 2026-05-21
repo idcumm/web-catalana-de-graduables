@@ -510,12 +510,6 @@ body.interior-mode #footer { background: #1C1410; }
 }
 .stat-item.stat-done .stat-num { animation: statPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
 
-/* ===== PARALLAX BANNERS — JS-driven ===== */
-.photo-banner-bg {
-  position: absolute; inset: -25% 0;
-  background-size: cover; background-position: center;
-  will-change: transform;
-}
 
 /* ===== COMPARADOR ANTES/DESPUÉS ===== */
 .cmp-wrap {
@@ -611,3 +605,29 @@ body.interior-mode #footer { background: #1C1410; }
   .mapa-grid { grid-template-columns: 1fr; gap: 40px; }
   .mapa-svg { max-width: 320px; }
 }
+
+/* ===== LIGHTBOX ===== */
+#lightbox {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.92);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+#lightboxImg {
+  max-width: 90vw; max-height: 85vh;
+  object-fit: contain; border-radius: 6px;
+  transform: scale(0.93);
+  transition: transform 0.25s;
+  user-select: none;
+}
+#lightbox.open #lightboxImg { transform: scale(1); }
+#lightboxClose {
+  position: absolute; top: 20px; right: 24px;
+  background: none; border: none; color: #fff;
+  font-size: 26px; line-height: 1; cursor: pointer;
+  opacity: 0.7; transition: opacity 0.15s;
+}
+#lightboxClose:hover { opacity: 1; }
+.mq-item img { cursor: zoom-in; }
