@@ -260,7 +260,10 @@
       const eased = 1 - Math.pow(1 - progress, 3);
       el.textContent = Math.floor(eased * target);
       if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target;
+      else {
+        el.textContent = target;
+        el.closest('.stat-item')?.classList.add('stat-done');
+      }
     };
     requestAnimationFrame(step);
   }
@@ -329,4 +332,101 @@
       }
     });
   }, { passive: true });
+})();
+
+/* ===== PAGE TRANSITION ===== */
+(function () {
+  const overlay = document.getElementById('page-trans');
+  if (!overlay) return;
+
+  // Double rAF: let browser paint dark overlay first, then fade out
+  requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('loaded')));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      overlay.classList.add('nav-flash');
+      setTimeout(() => overlay.classList.remove('nav-flash'), 350);
+    });
+  });
+})();
+
+/* ===== PARALLAX PHOTO-BANNERS ===== */
+(function () {
+  const banners = document.querySelectorAll('.photo-banner');
+  if (!banners.length) return;
+
+  let rafId = null;
+
+  function update() {
+    rafId = null;
+    const viewH = window.innerHeight;
+    banners.forEach(banner => {
+      const bg = banner.querySelector('.photo-banner-bg');
+      if (!bg) return;
+      const rect = banner.getBoundingClientRect();
+      const centerY = rect.top + rect.height / 2;
+      const offset = (centerY - viewH / 2) * 0.3;
+      bg.style.transform = `translateY(${offset}px)`;
+    });
+  }
+
+  window.addEventListener('scroll', () => { if (!rafId) rafId = requestAnimationFrame(update); }, { passive: true });
+  update();
+})();
+
+/* ===== COMPARADOR ===== */
+(function () {
+  const wrap = document.getElementById('cmpWrap');
+  const after = document.getElementById('cmpAfter');
+  const handle = document.getElementById('cmpHandle');
+  if (!wrap) return;
+
+  let active = false;
+
+  function setPos(clientX) {
+    const rect = wrap.getBoundingClientRect();
+    const pct = Math.max(2, Math.min(98, (clientX - rect.left) / rect.width * 100));
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = `${pct}%`;
+  }
+
+  wrap.addEventListener('mousedown', e => { active = true; setPos(e.clientX); });
+  window.addEventListener('mousemove', e => { if (active) setPos(e.clientX); });
+  window.addEventListener('mouseup', () => { active = false; });
+  wrap.addEventListener('touchstart', e => { active = true; setPos(e.touches[0].clientX); }, { passive: true });
+  wrap.addEventListener('touchmove', e => { e.preventDefault(); setPos(e.touches[0].clientX); }, { passive: false });
+  wrap.addEventListener('touchend', () => { active = false; });
+
+  // Initial position at 50%
+  requestAnimationFrame(() => {
+    const rect = wrap.getBoundingClientRect();
+    setPos(rect.left + rect.width / 2);
+  });
+})();
+
+/* ===== MAPA TOOLTIP ===== */
+(function () {
+  const tooltip = document.getElementById('mapTooltip');
+  const svgWrap = document.querySelector('.mapa-svg-wrap');
+  if (!tooltip || !svgWrap) return;
+
+  function position(e) {
+    const rect = svgWrap.getBoundingClientRect();
+    const x = e.clientX - rect.left + 14;
+    const y = e.clientY - rect.top - 48;
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  }
+
+  document.querySelectorAll('.map-dot-group').forEach(dot => {
+    dot.addEventListener('mouseenter', e => {
+      const city = dot.dataset.city || '';
+      const desc = dot.dataset.desc || '';
+      tooltip.innerHTML = `<strong>${city}</strong>${desc ? '<br>' + desc : ''}`;
+      tooltip.classList.add('visible');
+      position(e);
+    });
+    dot.addEventListener('mousemove', position);
+    dot.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
+  });
 })();
