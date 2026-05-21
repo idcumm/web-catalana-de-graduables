@@ -469,3 +469,102 @@
     dot.addEventListener('mouseleave', () => tooltip.classList.remove('visible'));
   });
 })();
+
+/* ===== FAQ ===== */
+(function () {
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => o.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+})();
+
+/* ===== CALCULADORA ===== */
+(function () {
+  const areaInput = document.getElementById('calcArea');
+  const areaVal   = document.getElementById('calcAreaVal');
+  const eurosEl   = document.getElementById('calcEuros');
+  const kwhEl     = document.getElementById('calcKwh');
+  const co2El     = document.getElementById('calcCo2');
+  if (!areaInput) return;
+
+  let orientFactor = 1.0;
+  let typeFactor   = 1.0;
+
+  function animateNum(el, target) {
+    const from = parseInt(el.textContent) || 0;
+    const diff = target - from;
+    let step = 0;
+    const id = setInterval(() => {
+      step++;
+      el.textContent = Math.round(from + diff * (step / 18));
+      if (step >= 18) { el.textContent = target; clearInterval(id); }
+    }, 16);
+  }
+
+  function calc() {
+    const area  = parseInt(areaInput.value);
+    const kwh   = Math.round(area * 1000 * orientFactor * 0.6 * 0.70 * typeFactor);
+    const euros = Math.round(kwh * 0.15);
+    const co2   = Math.round(kwh * 0.25);
+    areaVal.textContent = area;
+    animateNum(eurosEl, euros);
+    animateNum(kwhEl,   kwh);
+    animateNum(co2El,   co2);
+  }
+
+  areaInput.addEventListener('input', calc);
+
+  document.querySelectorAll('.calc-orient-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.calc-orient-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      orientFactor = parseFloat(btn.dataset.val);
+      calc();
+    });
+  });
+
+  document.querySelectorAll('.calc-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.calc-type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      typeFactor = parseFloat(btn.dataset.val);
+      calc();
+    });
+  });
+
+  calc();
+})();
+
+/* ===== BACK TO TOP + WHATSAPP FLOAT ===== */
+(function () {
+  const btn = document.getElementById('back-to-top');
+  const wa  = document.getElementById('whatsapp-btn');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    const show = window.scrollY > 400;
+    btn.classList.toggle('visible', show);
+    if (wa) wa.classList.toggle('visible', show);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    const journey = document.getElementById('journey');
+    const top = journey ? journey.offsetHeight - window.innerHeight : 0;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
+})();
+
+/* ===== COOKIE BANNER ===== */
+(function () {
+  const banner = document.getElementById('cookie-banner');
+  if (!banner || localStorage.getItem('cdg-cookies')) return;
+  setTimeout(() => banner.classList.add('visible'), 1400);
+  function dismiss(val) {
+    localStorage.setItem('cdg-cookies', val);
+    banner.classList.remove('visible');
+    setTimeout(() => banner.remove(), 400);
+  }
+  document.getElementById('cookieAccept').addEventListener('click', () => dismiss('all'));
+  document.getElementById('cookieReject').addEventListener('click', () => dismiss('essential'));
+})();
