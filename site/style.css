@@ -632,6 +632,21 @@ body.interior-mode #footer { background: #1C1410; }
 #lightboxClose:hover { opacity: 1; }
 .mq-item img { cursor: zoom-in; }
 
+/* ===== PAGE HEADER (pàgines interiors) ===== */
+.page-header {
+  padding: 160px 0 80px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.page-header h1 { margin-bottom: 16px; }
+.page-header p { font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+/* ===== NAVBAR INTERIOR (pàgines sense journey) ===== */
+body.interior-mode #navbar { background: rgba(247,242,235,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); }
+body.interior-mode #navbar .nav-link { color: var(--text-2); }
+body.interior-mode #navbar .logo img { filter: none; }
+
 /* ===== CALCULADORA ===== */
 .calc-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
 .calc-form { display: flex; flex-direction: column; gap: 36px; }
