@@ -866,3 +866,17 @@ body.interior-mode #navbar .logo img { filter: none; }
 .test-dots { display: flex; gap: 8px; }
 .test-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); border: none; cursor: pointer; transition: var(--tr); padding: 0; }
 .test-dot.active { background: var(--accent); width: 24px; border-radius: 4px; }
+
+/* ===== MARQUEE HOVER OVERLAY ===== */
+.mq-item { position: relative; overflow: hidden; }
+.mq-item img { display: block; transition: transform 0.4s; }
+.mq-item:hover img { transform: scale(1.05); }
+.mq-row:hover .mq-track { animation-play-state: paused; }
+.mq-ov {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%);
+  opacity: 0; transition: opacity 0.3s;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 12px 14px; pointer-events: none;
+}
+.mq-item:hover .mq-ov { opacity: 1; }
